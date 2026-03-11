@@ -120,7 +120,7 @@ def get_settings() -> Settings:
         model_root=model_root,
         trellis_model_path=_env_path("TRELLIS_MODEL_PATH", model_root / "TRELLIS.2-4B"),
         trellis_image_large_path=_env_path("TRELLIS_IMAGE_LARGE_PATH", model_root / "TRELLIS-image-large"),
-        zimage_model_path=_env_path("ZIMAGE_MODEL_PATH", model_root / "Z-Image-Turbo"),
+        zimage_model_path=_env_path("ZIMAGE_MODEL_PATH", model_root / "Z-Image-Turbo-BF16"),
         trellis_dinov3_model_path=_env_path(
             "TRELLIS_DINOV3_MODEL_PATH",
             model_root / "dinov3-vitl16-pretrain-lvd1689m",

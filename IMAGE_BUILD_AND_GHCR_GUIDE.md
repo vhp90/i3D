@@ -14,7 +14,7 @@ It explains:
 The image builds the backend-only service for this project:
 
 - FastAPI backend
-- Z-Image-Turbo
+- Z-Image-Turbo BF16 variant
 - TRELLIS.2
 - pinned Python dependencies
 - pinned model snapshots downloaded during `docker build`
@@ -33,6 +33,7 @@ Relevant files:
 3. This build downloads model snapshots during the Docker build itself.
 4. A Hugging Face token is required at build time.
 5. The final image is large, so give the Studio enough disk.
+6. This project intentionally uses a BF16 Z-Image-Turbo snapshot so the image does not carry unnecessary FP32 weights that are immediately cast down at runtime.
 
 ## Before Starting
 
@@ -156,7 +157,7 @@ docker build \
 This does all of the following:
 - installs pinned dependencies
 - copies the backend code
-- downloads pinned model snapshots into the image
+- downloads pinned model snapshots into the image in multiple smaller Docker layers
 - prepares the image to start Uvicorn on port `8000`
 
 ### 5. Optional smoke test before push
@@ -289,6 +290,15 @@ Symptoms:
 
 Cause:
 - Studio disk too small for CUDA base image + dependencies + model snapshots
+
+### Push/upload retries are slow
+
+The Dockerfile now downloads the model snapshots in smaller layers instead of one giant combined layer.
+
+This does not make the final image tiny, but it does help with:
+- smaller individual upload chunks
+- better retry behavior on failed pushes
+- reusing already-uploaded layers across rebuilds
 
 ### Health check does not become ready immediately
 

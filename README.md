@@ -1,6 +1,6 @@
 # TRELLIS.2 Backend Demo Engine
 
-This repository now runs as a FastAPI backend for `Z-Image-Turbo -> TRELLIS.2 -> GLB` generation.
+This repository now runs as a FastAPI backend for `Z-Image-Turbo (BF16) -> TRELLIS.2 -> GLB` generation.
 
 ## API
 - `GET /health`

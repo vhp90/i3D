@@ -38,8 +38,45 @@ RUN python3 -m pip install -r pre-requirements.txt && \
 
 COPY . .
 
-RUN mkdir -p "${RESULTS_DIR}" "${CACHE_DIR}" && \
-    HF_TOKEN="${HF_TOKEN}" HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" python3 -m backend.download_models
+RUN mkdir -p "${RESULTS_DIR}" "${CACHE_DIR}"
+
+RUN HF_TOKEN="${HF_TOKEN}" HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" \
+    python3 -m backend.download_models --model z_image_turbo --group 0
+RUN HF_TOKEN="${HF_TOKEN}" HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" \
+    python3 -m backend.download_models --model z_image_turbo --group 1
+RUN HF_TOKEN="${HF_TOKEN}" HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" \
+    python3 -m backend.download_models --model z_image_turbo --group 2
+RUN HF_TOKEN="${HF_TOKEN}" HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" \
+    python3 -m backend.download_models --model z_image_turbo --group 3
+RUN HF_TOKEN="${HF_TOKEN}" HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" \
+    python3 -m backend.download_models --model z_image_turbo --group 4
+RUN HF_TOKEN="${HF_TOKEN}" HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" \
+    python3 -m backend.download_models --model z_image_turbo --group 5
+
+RUN HF_TOKEN="${HF_TOKEN}" HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" \
+    python3 -m backend.download_models --model trellis2 --group 0
+RUN HF_TOKEN="${HF_TOKEN}" HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" \
+    python3 -m backend.download_models --model trellis2 --group 1
+RUN HF_TOKEN="${HF_TOKEN}" HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" \
+    python3 -m backend.download_models --model trellis2 --group 2
+RUN HF_TOKEN="${HF_TOKEN}" HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" \
+    python3 -m backend.download_models --model trellis2 --group 3
+RUN HF_TOKEN="${HF_TOKEN}" HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" \
+    python3 -m backend.download_models --model trellis2 --group 4
+RUN HF_TOKEN="${HF_TOKEN}" HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" \
+    python3 -m backend.download_models --model trellis2 --group 5
+
+RUN HF_TOKEN="${HF_TOKEN}" HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" \
+    python3 -m backend.download_models --model trellis_image_large --group 0
+RUN HF_TOKEN="${HF_TOKEN}" HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" \
+    python3 -m backend.download_models --model trellis_image_large --group 1
+RUN HF_TOKEN="${HF_TOKEN}" HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" \
+    python3 -m backend.download_models --model trellis_image_large --group 2
+
+RUN HF_TOKEN="${HF_TOKEN}" HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" \
+    python3 -m backend.download_models --model dinov3 --group 0
+RUN HF_TOKEN="${HF_TOKEN}" HUGGING_FACE_HUB_TOKEN="${HF_TOKEN}" \
+    python3 -m backend.download_models --model birefnet --group 0
 
 EXPOSE 8000
 

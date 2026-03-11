@@ -18,6 +18,7 @@ class SettingsTests(unittest.TestCase):
         self.assertIsNone(settings.low_vram)
         self.assertIsNone(settings.zimage_keep_on_gpu)
         self.assertEqual(settings.high_vram_threshold_gb, 40)
+        self.assertEqual(settings.zimage_model_path.name, "Z-Image-Turbo-BF16")
 
     def test_env_can_override_vram_residency(self):
         os.environ["LOW_VRAM"] = "false"
